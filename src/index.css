@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ── core animations ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(50px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-40px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+@keyframes fadeLeft { from{opacity:0;transform:translateX(-50px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeRight { from{opacity:0;transform:translateX(50px)} to{opacity:1;transform:translateX(0)} }
+@keyframes zoomPop { from{opacity:0;transform:scale(.5) rotate(-5deg)} to{opacity:1;transform:scale(1) rotate(0)} }
+@keyframes flipInX { from{opacity:0;transform:perspective(800px) rotateX(-80deg)} to{opacity:1;transform:perspective(800px) rotateX(0)} }
+@keyframes flipInY { from{opacity:0;transform:perspective(800px) rotateY(80deg)} to{opacity:1;transform:perspective(800px) rotateY(0)} }
+@keyframes slideRotateIn { from{opacity:0;transform:translateY(60px) rotateZ(-8deg) scale(.9)} to{opacity:1;transform:translateY(0) rotateZ(0) scale(1)} }
+@keyframes elasticIn { 0%{opacity:0;transform:scale(.3)} 50%{transform:scale(1.08)} 70%{transform:scale(.96)} 100%{opacity:1;transform:scale(1)} }
+@keyframes bounceIn { 0%{opacity:0;transform:translateY(40px)} 60%{opacity:1;transform:translateY(-8px)} 80%{transform:translateY(3px)} 100%{transform:translateY(0)} }
+
+/* ── looping animations ── */
+@keyframes float { 0%,100%{transform:translateY(0) rotateX(0)} 50%{transform:translateY(-18px) rotateX(2deg)} }
+@keyframes floatSide { 0%,100%{transform:translateX(0) rotateY(0)} 50%{transform:translateX(12px) rotateY(3deg)} }
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes spinSlow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes pulse3d { 0%,100%{transform:scale(1) rotateY(0)} 50%{transform:scale(1.06) rotateY(5deg)} }
+@keyframes morphBlob { 0%{border-radius:42% 58% 62% 38%/45% 55% 45% 55%} 25%{border-radius:55% 45% 38% 62%/60% 40% 55% 45%} 50%{border-radius:38% 62% 55% 45%/42% 58% 62% 38%} 75%{border-radius:62% 38% 45% 55%/55% 45% 38% 62%} 100%{border-radius:42% 58% 62% 38%/45% 55% 45% 55%} }
+@keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes glow { 0%,100%{opacity:.15;transform:scale(1)} 50%{opacity:.3;transform:scale(1.05)} }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 14%{transform:scale(1.18)} 28%{transform:scale(1)} 42%{transform:scale(1.18)} 70%{transform:scale(1)} }
+@keyframes confetti { 0%{transform:translateY(-10px) rotateZ(0) scale(1);opacity:1} 100%{transform:translateY(100vh) rotateZ(720deg) scale(.5);opacity:0} }
+@keyframes barGrow { from{width:0} }
+@keyframes ripple { 0%{transform:scale(1);opacity:.4} 100%{transform:scale(3);opacity:0} }
+@keyframes typewriter { from{width:0} to{width:100%} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes tiltHover { 0%,100%{transform:perspective(600px) rotateY(0) rotateX(0)} 25%{transform:perspective(600px) rotateY(4deg) rotateX(-2deg)} 75%{transform:perspective(600px) rotateY(-4deg) rotateX(2deg)} }
+@keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes orbit { from{transform:rotate(0deg) translateX(180px) rotate(0deg)} to{transform:rotate(360deg) translateX(180px) rotate(-360deg)} }
+@keyframes particleFloat { 0%{transform:translateY(0) translateX(0) scale(1);opacity:.7} 50%{opacity:1} 100%{transform:translateY(-100vh) translateX(var(--tx,30px)) scale(0);opacity:0} }
+
+.a-up { animation: fadeUp .7s cubic-bezier(.2,1,.3,1) both }
+.a-down { animation: fadeDown .6s cubic-bezier(.2,1,.3,1) both }
+.a-in { animation: fadeIn .5s cubic-bezier(.2,1,.3,1) both }
+.a-left { animation: fadeLeft .7s cubic-bezier(.2,1,.3,1) both }
+.a-right { animation: fadeRight .7s cubic-bezier(.2,1,.3,1) both }
+.a-pop { animation: zoomPop .6s cubic-bezier(.2,1,.3,1) both }
+.a-flipX { animation: flipInX .7s cubic-bezier(.2,1,.3,1) both }
+.a-flipY { animation: flipInY .7s cubic-bezier(.2,1,.3,1) both }
+.a-elastic { animation: elasticIn .8s both }
+.a-bounce { animation: bounceIn .7s both }
+.a-slideRotate { animation: slideRotateIn .7s cubic-bezier(.2,1,.3,1) both }
+
+.float { animation: float 4s ease-in-out infinite }
+.float-side { animation: floatSide 5s ease-in-out infinite }
+.spin-slow { animation: spinSlow 20s linear infinite }
+.pulse-3d { animation: pulse3d 3s ease-in-out infinite }
+.morph { animation: morphBlob 8s ease-in-out infinite }
+.tilt-hover { animation: tiltHover 6s ease-in-out infinite }
+.shimmer-bg { background: linear-gradient(90deg,transparent 0%,rgba(255,255,255,.08) 50%,transparent 100%); background-size: 200% auto; animation: shimmer 3s linear infinite }
+
+/* ── 3D card ── */
+.card-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+.card-3d-inner {
+  transition: transform .6s cubic-bezier(.2,1,.3,1);
+  transform-style: preserve-3d;
+}
+.card-3d:hover .card-3d-inner { transform: rotateY(12deg) rotateX(-5deg) scale(1.04) }
+.card-3d-face { backface-visibility: hidden }
+
+/* ── glass ── */
+.glass {
+  background: rgba(255,255,255,.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 8px 40px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.glass-strong {
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 12px 60px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.1), inset 0 -1px 0 rgba(255,255,255,.03);
+}
+
+/* ── neon ── */
+.neon-blue { box-shadow: 0 0 15px rgba(99,102,241,.4), 0 0 45px rgba(99,102,241,.15), inset 0 0 15px rgba(99,102,241,.1) }
+.neon-purple { box-shadow: 0 0 15px rgba(168,85,247,.4), 0 0 45px rgba(168,85,247,.15) }
+.neon-cyan { box-shadow: 0 0 15px rgba(34,211,238,.4), 0 0 45px rgba(34,211,238,.15) }
+.neon-gold { box-shadow: 0 0 15px rgba(250,204,21,.4), 0 0 45px rgba(250,204,21,.15) }
+.neon-green { box-shadow: 0 0 15px rgba(52,211,153,.4), 0 0 45px rgba(52,211,153,.15) }
+.neon-pink { box-shadow: 0 0 15px rgba(244,114,182,.4), 0 0 45px rgba(244,114,182,.15) }
+.neon-red { box-shadow: 0 0 15px rgba(248,113,113,.4), 0 0 45px rgba(248,113,113,.15) }
+
+.text-glow-blue { text-shadow: 0 0 20px rgba(99,102,241,.6), 0 0 60px rgba(99,102,241,.3) }
+.text-glow-purple { text-shadow: 0 0 20px rgba(168,85,247,.6), 0 0 60px rgba(168,85,247,.3) }
+.text-glow-cyan { text-shadow: 0 0 20px rgba(34,211,238,.6), 0 0 60px rgba(34,211,238,.3) }
+.text-glow-gold { text-shadow: 0 0 20px rgba(250,204,21,.6), 0 0 60px rgba(250,204,21,.3) }
+
+/* ── misc ── */
+* { box-sizing: border-box }
+html,body,#root { height:100%;margin:0;padding:0;overflow:hidden }
+::-webkit-scrollbar { width:4px }
+::-webkit-scrollbar-track { background:transparent }
+::-webkit-scrollbar-thumb { background:rgba(99,102,241,.3);border-radius:4px }
